@@ -96,7 +96,7 @@ export async function createBloomfilterClient(
       const { wrapAxiosWithPayment, x402Client } = await import("@x402/axios");
       const { ExactEvmScheme } = await import("@x402/evm");
 
-      const x402 = new x402Client().register("eip155:*", new ExactEvmScheme(account));
+      const x402 = new x402Client().register("eip155:*", new ExactEvmScheme(account as any));
 
       httpClient = wrapAxiosWithPayment(httpClient, x402);
     } catch (err) {
